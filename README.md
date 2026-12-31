@@ -19,5 +19,5 @@ Simplicity and privacy first list app.
 | `app.js` | app | 152 |
 | `style.css` | styles | 60 |
 | `sw.js` | offline cache | 19 |
-| `manifest.json` | app name and icon | 8 |
+| `manifest.json` | webapp info | 8 |
 | `icon-180.png` | icon | – |
