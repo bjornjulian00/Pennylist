@@ -15,8 +15,8 @@ Simplicity and privacy first list app.
 | File | Purpose | Lines of code |
 |---|---|---|
 | `.htaccess` | server config | 40 |
-| `index.html` | page framework | 41 |
 | `app.js` | functionality | 152 |
+| `index.html` | page | 41 |
 | `style.css` | design | 60 |
 | `sw.js` | offline cache | 19 |
 | `manifest.json` | webapp info | 8 |
