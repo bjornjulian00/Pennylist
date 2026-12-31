@@ -1,13 +1,13 @@
 # [Pennylist](https://pennylist.nl)
 
-A minimal web app list, stored on your device.
+Simplicity and privacy first list app.
 
 ## Design
 
-* Data is only stored on your device (localStorage).
-* Strong web security measures (HSTS, CSP, denied permissions, etc).
-* Works offline (service worker cache).
-* Open source to prove my claims.
+* Data is only stored on your device.
+* Strong web security measures.
+* Works offline.
+* Open source and extremely simple code.
 * Server located in France.
 
 ## Files
