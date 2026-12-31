@@ -1,0 +1,8 @@
+{
+  "name": "Pennylist",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f4f5",
+  "theme_color": "#dc2626",
+  "icons": [{ "src": "/icon-180.png", "sizes": "180x180", "type": "image/png" }]
+}

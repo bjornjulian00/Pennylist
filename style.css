@@ -1,0 +1,60 @@
+/* light-dark(light, dark). Default dark; <html class="light"> selects light. */
+:root {
+  color-scheme: dark;
+  --bg: light-dark(#f2f4f5, #0e1113);
+  --card: light-dark(#ffffff, #181c1f);
+  --line: light-dark(#b4bbc2, #4d5761);
+  --text: light-dark(#14171a, #e8ebee);
+  --dim: light-dark(#525a63, #aab3bc);
+  --accent: light-dark(#dc2626, #ef4444);
+  --bin: light-dark(#14171a, #ffffff);
+}
+:root.light { color-scheme: light; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 600 19px/1.3 -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+
+header { display: flex; align-items: center; gap: 8px; padding: max(14px, env(safe-area-inset-top)) 12px 12px 18px; }
+h1 { flex: 1; min-width: 0; margin: 0; font-size: clamp(12px, calc((100vw - 254px) / 5.2), 41px); font-weight: 800; white-space: nowrap; }
+h1 a { color: inherit; text-decoration: none; }
+header button { flex: none; display: block; width: 48px; height: 48px; padding: 7px; background: none; border: 2px solid var(--line); border-radius: 12px; }
+header button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+header svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+main { flex: 1; overflow-y: auto; padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
+
+ul { list-style: none; margin: 0; padding: 0; background: var(--card); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+ul:empty { display: none; }
+li { display: flex; align-items: center; -webkit-user-select: none; }
+li + li { border-top: 2px solid var(--line); }
+
+.tick, .bin, select { flex: none; width: 56px; align-self: stretch; display: grid; place-items: center; background: none; border: 0; }
+.box { width: 30px; height: 30px; border: 2px solid var(--dim); border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: transparent; }
+.done .tick .box { border-color: var(--accent); background: var(--accent); color: var(--card); }
+/* The × is two diagonal stripes: centered in every font. */
+.bin .box {
+  --stripe: transparent 41%, var(--bin) 41% 59%, transparent 59%;
+  border-color: var(--bin);
+  background: linear-gradient(45deg, var(--stripe)) center / 13px 13px no-repeat, linear-gradient(-45deg, var(--stripe)) center / 13px 13px no-repeat;
+}
+.text { flex: 1; min-height: 46px; display: flex; flex-direction: column; justify-content: center; padding: 2px 4px; overflow-wrap: anywhere; }
+.done .text { color: var(--dim); text-decoration: line-through; }
+
+.category { background: var(--bg); color: var(--accent); font-size: 22px; font-weight: 800; }
+.note { color: var(--dim); font-size: 14px; font-weight: 400; }
+.amount { max-width: 35%; color: var(--accent); text-align: right; overflow-wrap: anywhere; }
+/* Three dots. */
+select { appearance: none; padding: 0 14px; background: radial-gradient(var(--dim) 2.5px, transparent 3px) center / 9px 9px repeat-x content-box; }
+.dragging { background: var(--line); }
+
+#empty { padding: 48px 20px; text-align: center; color: var(--dim); }
